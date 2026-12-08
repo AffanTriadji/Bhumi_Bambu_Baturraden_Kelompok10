@@ -1,0 +1,500 @@
+
+/* ==========================================================================
+  Modul 4 - Komponen UI, Operasional Tenda & Laporan Finansial (Hafis)
+  Berisi tombol, kartu, stat strip, tabs, alert, toast, badge, tabel data,
+  grid okupansi tenda, dan layout laporan finansial.
+  ========================================================================== */
+
+/* 1. Tombol */
+.btn {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   min-height: 40px;
+   padding: 9px 18px;
+   border-radius: var(--radius-sm);
+   border: 1px solid transparent;
+   font-size: 14px;
+   font-weight: 500;
+   cursor: pointer;
+   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+   white-space: nowrap;
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 6px 13px;
+  font-size: 13px;
+}
+
+.btn-lg {
+  min-height: 46px;
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-pill {
+  border-radius: var(--radius-pill);
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.btn-primary {
+  background-color: var(--pine-800);
+  color: var(--linen-50);
+}
+
+.btn-primary:hover {
+  background-color: var(--pine-900);
+}
+
+.btn-teak {
+  background-color: var(--teak-500);
+  color: #ffffff;
+}
+
+.btn-teak:hover {
+  background-color: var(--teak-600);
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  border-color: var(--border-strong);
+  color: var(--ink-700);
+}
+
+.btn-outline:hover {
+  background-color: var(--linen-100);
+  color: var(--ink-900);
+}
+
+.btn-light {
+  background-color: var(--linen-50);
+  color: var(--pine-900);
+}
+
+.btn-light:hover {
+  background-color: var(--linen-200);
+}
+
+.btn-danger {
+  background-color: var(--red-700);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: var(--red-800);
+}
+
+.btn-danger-outline {
+  background-color: #ffffff;
+  border-color: var(--border-strong);
+  color: var(--red-700);
+}
+
+.btn-danger-outline:hover {
+  background-color: var(--red-50);
+  border-color: var(--red-200);
+}
+
+.btn-ghost-danger {
+  background-color: transparent;
+  color: var(--red-700);
+  padding: 6px 10px;
+}
+
+.btn-ghost-danger:hover {
+  background-color: var(--red-50);
+}
+
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link-underline {
+   text-decoration: underline;
+   text-underline-offset: 6px;
+   font-weight: 500;
+}
+
+/* 2. Kartu, Stat Strip, Tab, Alert, Toast & Badge */
+.card {
+   background-color: #ffffff;
+   border: 1px solid var(--border);
+   border-radius: var(--radius-md);
+   box-shadow: var(--shadow-sm);
+   overflow: hidden;
+}
+
+.card-pad {
+   padding: 24px;
+}
+
+.card-header {
+   padding: 16px 22px;
+   border-bottom: 1px solid var(--border);
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   flex-wrap: wrap;
+}
+
+.card-linen {
+   background-color: var(--linen-50);
+   border: 1px solid var(--border);
+   border-radius: var(--radius-md);
+   padding: 22px;
+}
+
+.card-dark {
+   background-color: var(--pine-900);
+   color: var(--linen-50);
+   border-radius: var(--radius-md);
+   padding: 24px;
+}
+
+.sub-box {
+   background-color: var(--linen-100);
+   border: 1px solid var(--border);
+   border-radius: var(--radius-sm);
+   padding: 14px 16px;
+}
+
+.stat-strip {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   background-color: #ffffff;
+   border: 1px solid var(--border);
+   border-radius: var(--radius-md);
+   overflow: hidden;
+}
+
+.stat-strip.cols-3 {
+   grid-template-columns: repeat(3, 1fr);
+}
+
+.stat-item {
+   padding: 18px 20px;
+   border-right: 1px solid var(--border);
+}
+
+.stat-item:last-child {
+   border-right: none;
+}
+
+.stat-label {
+   font-size: 12px;
+   color: var(--ink-500);
+}
+
+.stat-value {
+   font-size: 24px;
+   font-weight: 700;
+   color: var(--ink-900);
+   margin-top: 4px;
+   font-variant-numeric: tabular-nums;
+}
+
+.tabs-bar {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 16px;
+   flex-wrap: wrap;
+   border-bottom: 1px solid var(--border);
+   padding-bottom: 10px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+}
+
+.tab-link {
+   padding-bottom: 10px;
+   margin-bottom: -11px;
+   border-bottom: 2px solid transparent;
+   color: var(--ink-500);
+   transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-link:hover {
+   color: var(--ink-900);
+}
+
+.tab-link.active {
+   border-bottom-color: var(--pine-700);
+   color: var(--ink-900);
+   font-weight: 600;
+}
+
+.alert {
+   padding: 14px 18px;
+   border-radius: var(--radius-md);
+   border: 1px solid var(--border);
+   background-color: #ffffff;
+   font-size: 14px;
+   display: flex;
+   align-items: flex-start;
+   justify-content: space-between;
+   gap: 12px;
+}
+
+.alert-success {
+   border-color: rgba(5, 150, 105, 0.35);
+   background-color: #f0fdf4;
+   color: #065f46;
+}
+
+.alert-warning {
+   border-color: rgba(180, 83, 9, 0.35);
+   background-color: var(--amber-50);
+   color: var(--amber-800);
+}
+
+.alert-danger {
+   border-color: var(--red-200);
+   background-color: var(--red-50);
+   color: var(--red-800);
+}
+
+.alert-list {
+   margin-top: 6px;
+   padding-left: 18px;
+   list-style: disc;
+   font-size: 13px;
+}
+
+.toast {
+   position: fixed;
+   top: 90px;
+   right: 24px;
+   z-index: 60;
+   max-width: 420px;
+   background-color: var(--ink-900);
+   color: var(--linen-50);
+   padding: 14px 18px;
+   border-radius: var(--radius-md);
+   box-shadow: var(--shadow-lg);
+   display: flex;
+   align-items: flex-start;
+   gap: 12px;
+   font-size: 14px;
+   transition: opacity 0.25s ease;
+}
+
+.toast-close {
+   background: none;
+   border: none;
+   color: var(--linen-300);
+   font-size: 18px;
+   line-height: 1;
+   cursor: pointer;
+   margin-left: auto;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.badge-amber { background-color: var(--amber-100); color: var(--amber-800); border-color: #fde68a; }
+.badge-green { background-color: var(--emerald-100); color: #065f46; border-color: #a7f3d0; }
+.badge-red { background-color: var(--red-50); color: var(--red-800); border-color: var(--red-200); }
+.badge-blue { background-color: var(--blue-100); color: var(--blue-700); border-color: #bfdbfe; }
+.badge-neutral { background-color: var(--linen-100); color: var(--ink-700); border-color: var(--border); }
+
+/* 3. Tabel Data & Ringkasan */
+.table-wrap {
+   width: 100%;
+   overflow-x: auto;
+}
+
+.table-scroll {
+   max-height: 390px;
+   overflow-y: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.data-table th {
+  padding: 12px 18px;
+  background-color: rgba(246, 243, 236, 0.85);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-500);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background-color: rgba(246, 243, 236, 0.5);
+}
+
+.table-empty {
+   padding: 40px 20px !important;
+   text-align: center;
+   color: var(--ink-400);
+   font-size: 14px;
+}
+
+.thumb-sm {
+   width: 52px;
+   height: 38px;
+   border-radius: 6px;
+   object-fit: cover;
+   border: 1px solid var(--border);
+   flex-shrink: 0;
+}
+
+.two-col-equal {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 24px;
+   align-items: start;
+}
+
+.summary-row {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 12px;
+   font-size: 14px;
+}
+
+/* 4. Okupansi Tenda */
+.schedule-strip {
+   padding: 12px 20px;
+   background-color: rgba(246, 243, 236, 0.65);
+   border-bottom: 1px solid var(--border);
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 8px;
+}
+
+.schedule-pill {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   padding: 6px 12px;
+   border-radius: var(--radius-sm);
+   font-size: 12px;
+   background-color: #ffffff;
+   border: 1px solid var(--border);
+   color: var(--ink-700);
+}
+
+.schedule-pill:hover {
+   background-color: var(--linen-200);
+}
+
+.schedule-pill.active {
+   background-color: var(--pine-700);
+   border-color: var(--pine-700);
+   color: var(--linen-50);
+}
+
+.tent-grid {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 16px;
+}
+
+.tent-card {
+   background-color: #ffffff;
+   border: 1px solid var(--border);
+   border-radius: var(--radius-md);
+   padding: 18px;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   gap: 14px;
+}
+
+/* 5. Laporan Finansial */
+.revenue-grid {
+   display: grid;
+   grid-template-columns: 5fr 7fr;
+   gap: 20px;
+}
+
+.progress-track {
+  height: 7px;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  display: flex;
+}
+
+.progress-online {
+  background-color: var(--teak-400);
+  height: 100%;
+}
+
+.progress-walkin {
+  background-color: #34d399;
+  height: 100%;
+}
+
+/* 6. Responsif Komponen, Tenda & Finansial */
+@media (max-width: 1024px) {
+   .two-col-equal,
+   .revenue-grid {
+      grid-template-columns: 1fr;
+   }
+
+    .tent-grid {
+       grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+ .stat-strip,
+ .stat-strip.cols-3,
+ .tent-grid {
+    grid-template-columns: 1fr;
+ }
+
+    .stat-item {
+       border-right: none;
+       border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+       border-bottom: none;
+    }
+}
