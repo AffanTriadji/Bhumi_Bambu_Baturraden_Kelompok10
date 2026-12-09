@@ -1,0 +1,623 @@
+/* ==========================================================================
+   Modul 2 - Layout Publik, Form, Reservasi & E-Tiket (Hanid)
+   Berisi navbar/footer publik, form & choice cards, halaman autentikasi,
+   kartu reservasi, desain E-Tiket + QR, dan aturan cetak/responsif publik.
+   ========================================================================== */
+ 
+/* 1. Layout Publik: Navbar & Footer */
+.public-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+ 
+.public-main {
+    flex: 1;
+}
+ 
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: rgba(247, 245, 239, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-900);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+ 
+.site-header.is-hero {
+    position: sticky;
+    background-color: rgba(247, 245, 239, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom-color: var(--border);
+    color: var(--ink-900);
+}
+ 
+.header-inner {
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+ 
+.brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+ 
+.brand-logo {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
+ 
+.brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pine-900);
+    line-height: 1.1;
+}
+ 
+.brand-sub {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+    margin-top: 2px;
+}
+ 
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+ 
+.nav-links a {
+    color: var(--ink-500);
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
+ 
+.nav-links a:hover {
+    color: var(--pine-900);
+}
+ 
+.nav-links a.active {
+    color: var(--pine-900);
+    background-color: var(--linen-200);
+}
+ 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+ 
+.nav-text-btn {
+    background: none;
+    border: none;
+    color: var(--ink-500);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 6px 4px;
+}
+ 
+.nav-text-btn:hover {
+    color: var(--pine-900);
+}
+ 
+.nav-cta-pill {
+    border-radius: var(--radius-pill);
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+ 
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    color: inherit;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+ 
+.mobile-menu {
+    background-color: var(--linen-50);
+    color: var(--ink-900);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px 20px;
+    box-shadow: var(--shadow-md);
+}
+ 
+.mobile-menu a:not(.btn) {
+    display: block;
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-700);
+}
+ 
+.mobile-menu a:not(.btn).active {
+    color: var(--pine-700);
+    font-weight: 600;
+}
+ 
+.mobile-menu a.btn {
+    min-height: 44px;
+}
+ 
+.site-footer {
+    background-color: var(--linen-200);
+    color: var(--ink-500);
+    border-top: 1px solid var(--border);
+    margin-top: 72px;
+}
+ 
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 40px;
+    padding: 52px 0 38px;
+    border-bottom: 1px solid var(--border);
+}
+ 
+.footer-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pine-900);
+    margin-bottom: 14px;
+}
+ 
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+}
+ 
+.footer-links a:hover {
+    color: var(--pine-900);
+}
+ 
+.footer-bottom {
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-400);
+}
+ 
+.visitor-shell {
+    padding-top: 36px;
+    padding-bottom: 48px;
+}
+ 
+.visitor-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+ 
+/* 2. Form, Input, Choice Cards & Layout 2 Kolom */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+ 
+.form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-700);
+}
+ 
+.form-control {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--linen-50);
+    color: var(--ink-900);
+    font-size: 14px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+ 
+.form-control:focus {
+    background-color: #ffffff;
+    border-color: var(--pine-700);
+    outline: none;
+}
+ 
+.form-control-sm {
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 13px;
+}
+ 
+textarea.form-control {
+    min-height: 76px;
+    resize: vertical;
+}
+ 
+.form-hint {
+    font-size: 11px;
+    color: var(--ink-400);
+}
+ 
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+ 
+.span-2 {
+    grid-column: span 2;
+}
+ 
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-items: stretch;
+}
+ 
+.choice-option {
+    cursor: pointer;
+    display: flex;
+    height: 100%;
+}
+ 
+.choice-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+ 
+.choice-box {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background-color: #ffffff;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+ 
+.choice-option input[type="radio"]:checked + .choice-box {
+    border-color: var(--pine-700);
+    background-color: var(--pine-50);
+    box-shadow: inset 0 0 0 1px var(--pine-700);
+}
+ 
+.two-col-main {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 32px;
+    align-items: start;
+}
+ 
+.sticky-box {
+    position: sticky;
+    top: 96px;
+}
+ 
+/* 3. Halaman Autentikasi (Figma Split 50:50 Login & Register) */
+.login-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+ 
+.login-visual {
+    position: relative;
+    background: radial-gradient(circle at 85% 92%, rgba(201, 138, 43, 0.22) 0%, transparent 42%),
+                linear-gradient(155deg, #173e2f 0%, #112f24 100%);
+    color: var(--linen-50);
+    padding: 48px 56px;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+ 
+.login-visual-inner {
+    position: relative;
+    z-index: 2;
+}
+ 
+.login-logo-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+ 
+.login-logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+ 
+.login-form-pane {
+    background-color: #faf8f3;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+ 
+.auth-box {
+    max-width: 520px;
+    margin: 48px auto;
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-md);
+}
+ 
+/* Segmented Switch QRIS | Transfer Bank (Figma Booking) */
+.pay-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--linen-200);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    gap: 4px;
+}
+ 
+.pay-tab {
+    border: none;
+    background: transparent;
+    color: var(--ink-500);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+ 
+.pay-tab.is-active {
+    background-color: #ffffff;
+    color: var(--pine-900);
+    box-shadow: var(--shadow-sm);
+}
+ 
+.upload-dropzone {
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--linen-50);
+    padding: 18px;
+    text-align: center;
+}
+ 
+.check-card {
+    max-width: 540px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 34px;
+    box-shadow: var(--shadow-md);
+}
+ 
+/* 4. Kartu Reservasi & E-Tiket */
+.res-card-grid {
+    display: grid;
+    grid-template-columns: 5fr 4fr 3fr;
+    gap: 20px;
+    align-items: center;
+    padding-top: 16px;
+}
+ 
+.mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background-color: var(--linen-100);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 12px;
+}
+ 
+.eticket {
+    max-width: 780px;
+    margin: 0 auto;
+    background-color: var(--linen-50);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+ 
+.eticket-head {
+    background-color: var(--pine-900);
+    color: var(--linen-50);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+ 
+.eticket-body {
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: 28px;
+    align-items: center;
+}
+ 
+.eticket-stub {
+    padding-left: 24px;
+    border-left: 1px dashed var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+ 
+.qr-box {
+    width: 144px;
+    height: 144px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px;
+}
+ 
+.eticket-footer {
+    padding: 16px 28px;
+    background-color: rgba(236, 231, 220, 0.7);
+    border-top: 1px dashed var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-700);
+}
+ 
+/* Panel QRIS & Transfer Pembayaran */
+.qris-panel {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: center;
+    background-color: var(--linen-50);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 18px;
+}
+ 
+.qris-card-img {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+ 
+/* 5. Mode Cetak & Responsif Publik / Reservasi */
+@media print {
+    .visitor-shell {
+        padding: 0 !important;
+    }
+ 
+    .eticket {
+        box-shadow: none !important;
+    }
+}
+ 
+@media (max-width: 1024px) {
+    .nav-links,
+    .nav-actions {
+        display: none;
+    }
+ 
+    .mobile-toggle {
+        display: inline-flex;
+    }
+ 
+    .two-col-main,
+    .login-split,
+    .res-card-grid,
+    .eticket-body,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+ 
+    .login-visual {
+        min-height: 280px;
+        padding: 32px 24px;
+    }
+ 
+    .eticket-stub {
+        padding-left: 0;
+        padding-top: 20px;
+        border-left: none;
+        border-top: 1px dashed var(--border-strong);
+    }
+ 
+    .sticky-box {
+        position: static;
+    }
+}
+ 
+@media (max-width: 640px) {
+    .header-inner {
+        height: 64px;
+    }
+ 
+    .brand-logo {
+        height: 38px;
+    }
+ 
+    .visitor-shell {
+        padding-top: 24px;
+        padding-bottom: 36px;
+    }
+ 
+    .form-grid-2,
+    .choice-grid,
+    .qris-panel {
+        grid-template-columns: 1fr;
+    }
+ 
+    .span-2 {
+        grid-column: span 1;
+    }
+ 
+    .login-form-pane,
+    .auth-box {
+        padding: 24px;
+    }
+}
