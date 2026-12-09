@@ -1,0 +1,464 @@
+.dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--linen-100);
+}
+ 
+.sidebar {
+    width: 264px;
+    flex-shrink: 0;
+    background-color: var(--pine-900);
+    color: var(--linen-200);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+ 
+.sidebar-brand {
+    height: 74px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+ 
+.sidebar-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+}
+ 
+.sidebar-logo-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+ 
+.sidebar-logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+ 
+.sidebar-brand-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+}
+ 
+.sidebar-brand-sub {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(236, 231, 220, 0.58);
+    margin-top: 2px;
+}
+ 
+.sidebar-close {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--linen-200);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+ 
+.sidebar-role {
+    padding: 12px 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--teak-400);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+ 
+.sidebar-nav {
+    flex: 1;
+    padding: 18px 12px;
+    overflow-y: auto;
+}
+ 
+.sidebar-section-label {
+    padding: 0 12px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(236, 231, 220, 0.48);
+}
+ 
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(236, 231, 220, 0.78);
+    border: 1px solid transparent;
+    margin-bottom: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+ 
+.nav-item-sub {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(236, 231, 220, 0.52);
+}
+ 
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
+ 
+.nav-item.active {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+ 
+.nav-item.active .nav-item-sub {
+    color: rgba(236, 231, 220, 0.75);
+}
+ 
+.sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+ 
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+ 
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--teak-500);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+ 
+.user-meta {
+    min-width: 0;
+    flex: 1;
+}
+ 
+.user-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--linen-50);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+ 
+.user-email {
+    font-size: 11px;
+    color: rgba(236, 231, 220, 0.55);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+ 
+.btn-logout {
+    width: 100%;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.07);
+    border: none;
+    color: var(--linen-200);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+ 
+.btn-logout:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+ 
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+ 
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    min-height: 68px;
+    padding: 12px 28px;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+ 
+.shift-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--pine-50);
+    border: 1px solid var(--pine-100);
+    color: var(--pine-800);
+    font-size: 12px;
+    font-weight: 600;
+}
+ 
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+ 
+.sidebar-open-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--ink-900);
+    font-size: 18px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+ 
+.topbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink-900);
+}
+ 
+.topbar-subtitle {
+    font-size: 12px;
+    color: var(--ink-500);
+    margin-top: 2px;
+}
+ 
+.dashboard-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 28px 40px;
+}
+ 
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 45;
+}
+ 
+/* 2. Modal Konfirmasi & Preview Bukti Transfer */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background-color: rgba(16, 25, 20, 0.62);
+    backdrop-filter: blur(3px);
+    padding: 16px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+ 
+.modal-backdrop.is-open {
+    display: flex;
+}
+ 
+.modal-box {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 460px;
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+}
+ 
+.modal-box-lg {
+    max-width: 620px;
+    padding: 0;
+    overflow: hidden;
+}
+ 
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+ 
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--ink-400);
+    cursor: pointer;
+    padding: 2px 6px;
+}
+ 
+.modal-close:hover {
+    color: var(--ink-900);
+}
+ 
+.proof-preview-stage {
+    padding: 20px;
+    background-color: var(--linen-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 68vh;
+    overflow: auto;
+}
+ 
+.proof-preview-stage img {
+    max-height: 60vh;
+    width: auto;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    border: 1px solid var(--border);
+}
+ 
+/* 3. Kasir Walk-In & Struk */
+.pos-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 24px;
+    align-items: start;
+}
+ 
+.qty-stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+ 
+.qty-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--linen-50);
+    color: var(--ink-900);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+ 
+.qty-btn:hover {
+    background-color: var(--linen-200);
+}
+ 
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+}
+ 
+.preset-btn {
+    padding: 7px 4px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: #ffffff;
+    color: var(--ink-700);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+ 
+.preset-btn:hover {
+    background-color: var(--linen-100);
+}
+ 
+.receipt-box {
+    max-width: 380px;
+    margin: 0 auto;
+    background-color: var(--linen-50);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 24px;
+}
+ 
+.receipt-section {
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--border-strong);
+}
+ 
+/* 4. Mode Cetak & Responsif Dashboard / Kasir */
+@media print {
+    .dashboard-content {
+        padding: 0 !important;
+    }
+ 
+    .receipt-box {
+        box-shadow: none !important;
+    }
+}
+ 
+@media (max-width: 1024px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+    }
+ 
+    .sidebar.is-open {
+        transform: translateX(0);
+    }
+ 
+    .sidebar-open-btn,
+    .sidebar-close {
+        display: inline-flex;
+    }
+ 
+    .pos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+ 
+@media (max-width: 640px) {
+    .topbar,
+    .dashboard-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
