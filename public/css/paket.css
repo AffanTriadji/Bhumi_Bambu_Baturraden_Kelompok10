@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Modul 1 - Paket Wisata & Halaman Publik (Affan Triadji)
+   Berisi hero beranda, section editorial spot alami, cerita, katalog,
+   dan detail paket wisata.
+   ========================================================================== */
+ 
+.hero {
+    position: relative;
+    min-height: calc(100vh - 74px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--pine-900);
+    color: var(--linen-50);
+    overflow: hidden;
+}
+ 
+.hero-bg {
+    position: absolute;
+    inset: 0;
+}
+ 
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+}
+ 
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(15, 41, 31, 0.58) 0%, rgba(15, 41, 31, 0.45) 50%, rgba(15, 41, 31, 0.78) 100%);
+}
+ 
+.hero-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 72px;
+    padding-bottom: 56px;
+}
+ 
+.hero-content {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+ 
+.hero-pill {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(6px);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--linen-50);
+    margin-bottom: 18px;
+}
+ 
+.hero-lead {
+    margin: 18px auto 0;
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(252, 251, 248, 0.88);
+}
+ 
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+ 
+.btn-hero-ghost {
+    background-color: rgba(20, 55, 42, 0.4);
+    border: 1px solid rgba(252, 251, 248, 0.55);
+    color: var(--linen-50);
+    backdrop-filter: blur(6px);
+}
+ 
+.btn-hero-ghost:hover {
+    background-color: rgba(252, 251, 248, 0.18);
+}
+ 
+.hero-strip {
+    position: relative;
+    z-index: 2;
+    background-color: rgba(15, 41, 31, 0.72);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+ 
+.hero-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    font-size: 14px;
+}
+ 
+/* Grid 2 Kartu Rekomendasi Paket (Figma Landing & Katalog) */
+.pkg-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+ 
+.pkg-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+ 
+.pkg-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+ 
+.pkg-card-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--linen-200);
+}
+ 
+.pkg-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+.pkg-card-body {
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+ 
+.pkg-card-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+ 
+/* Grid 3 Kartu Vertikal Sudut Ketenangan (Figma) */
+.spot-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+ 
+.spot-portrait-frame {
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--linen-200);
+    border: 1px solid var(--border);
+}
+ 
+.spot-portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+/* 3 Pilar Konservasi (Figma) */
+.pillars-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+}
+ 
+/* Galeri Bento 3 Foto Detail Paket (Figma) */
+.bento-gallery {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 16px;
+    height: 460px;
+}
+ 
+.bento-main {
+    height: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--linen-200);
+    border: 1px solid var(--border);
+}
+ 
+.bento-side {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    height: 100%;
+    min-height: 0;
+}
+ 
+.bento-side-item {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--linen-200);
+    border: 1px solid var(--border);
+    height: 100%;
+    min-height: 0;
+}
+ 
+.bento-main img,
+.bento-side-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+/* Kartu Fasilitas 2x2 (Figma Detail Paket) */
+.facility-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+ 
+.facility-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+ 
+.facility-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background-color: var(--pine-100);
+    color: var(--pine-800);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+ 
+.page-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+ 
+.band-linen {
+    background-color: rgba(236, 231, 220, 0.72);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+ 
+.split-list > .split-row {
+    padding: 44px 0;
+    border-bottom: 1px solid var(--border);
+}
+ 
+.split-list > .split-row:first-child {
+    padding-top: 32px;
+}
+ 
+.split-list > .split-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+ 
+.split-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+ 
+.split-row.reverse .split-media {
+    order: 2;
+}
+ 
+.split-row.reverse .split-copy {
+    order: 1;
+}
+ 
+.editorial-list {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+}
+ 
+.split-row-editorial {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 56px;
+    align-items: center;
+}
+ 
+.split-row-editorial.reverse {
+    grid-template-columns: 5fr 7fr;
+}
+ 
+.split-row-editorial.reverse .split-media {
+    order: 2;
+}
+ 
+.split-row-editorial.reverse .split-copy {
+    order: 1;
+}
+ 
+.story-aside {
+    padding-left: 32px;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+ 
+.photo-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--linen-200);
+    border: 1px solid var(--border);
+}
+ 
+.photo-frame-wide {
+    aspect-ratio: 21 / 9;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--linen-200);
+    border: 1px solid var(--border);
+}
+ 
+.photo-frame img,
+.photo-frame-wide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+ 
+.meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-500);
+}
+ 
+.facility-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 20px;
+    font-size: 14px;
+    color: var(--ink-700);
+}
+ 
+.facility-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+ 
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+}
+ 
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+ 
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+ 
+/* Responsif Modul Paket & Publik */
+@media (max-width: 1024px) {
+    .split-row,
+    .split-row-editorial,
+    .split-row-editorial.reverse,
+    .pkg-grid-2,
+    .spot-grid-3,
+    .pillars-grid-3,
+    .bento-gallery {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+ 
+    .bento-main {
+        aspect-ratio: 4 / 3;
+        height: auto;
+    }
+ 
+    .bento-side {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        height: auto;
+    }
+ 
+    .bento-side-item {
+        aspect-ratio: 4 / 3;
+        height: auto;
+    }
+ 
+    .split-row.reverse .split-media,
+    .split-row.reverse .split-copy,
+    .split-row-editorial.reverse .split-media,
+    .split-row-editorial.reverse .split-copy {
+        order: initial;
+    }
+ 
+    .story-aside {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-top: 24px;
+    }
+ 
+    .hero-strip-grid,
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+ 
+@media (max-width: 640px) {
+    .hero {
+        min-height: auto;
+    }
+ 
+    .hero-body {
+        padding-top: 64px;
+        padding-bottom: 44px;
+    }
+ 
+    .hero-lead {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+ 
+    .hero-strip-grid {
+        gap: 14px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+ 
+    .hero-strip-grid > div:last-child {
+        justify-content: flex-start !important;
+    }
+ 
+    .page-section {
+        padding-top: 44px;
+        padding-bottom: 44px;
+    }
+ 
+    .facility-grid,
+    .facility-cards-grid,
+    .spec-grid,
+    .related-grid,
+    .hero-strip-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
