@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
  
 /*
 |--------------------------------------------------------------------------
@@ -28,10 +29,20 @@ if (class_exists(AuthController::class)) {
         ->middleware('auth')
         ->name('logout');
  
-    Route::get('/dashboard', function () {
-        $target = auth()->user()->dashboardRouteName();
-        return Route::has($target) ? redirect()->route($target) : redirect()->route('home');
-    })->middleware('auth')->name('dashboard');
+    Route::get('/dashboard', function (Request $request) {
+    /** @var \App\Models\User|null $user */
+    $user = $request->user();
+
+    if (!$user) {
+        return redirect()->route('home');
+    }
+
+    $target = $user->dashboardRouteName();
+
+    return Route::has($target)
+        ? redirect()->route($target)
+        : redirect()->route('home');
+})->middleware('auth')->name('dashboard');
 }
  
 /*
