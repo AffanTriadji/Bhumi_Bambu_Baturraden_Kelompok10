@@ -3,6 +3,7 @@
 use App\Http\Controllers\FrontDeskController;
 use App\Http\Controllers\PaymentVerificationController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WalkInController;
  
 /*
 |--------------------------------------------------------------------------
@@ -37,4 +38,14 @@ Route::middleware(['auth', 'role:admin,kasir'])
     ->name('internal.')
     ->group(function () {
         Route::get('/outbound', [FrontDeskController::class, 'outbound'])->name('outbound.index');
+    });
+
+    Route::middleware(['auth', 'role:kasir'])
+    ->prefix('kasir/walk-in')
+    ->name('kasir.walkin.')
+    ->group(function () {
+        Route::get('/', [WalkInController::class, 'index'])->name('index');
+        Route::post('/', [WalkInController::class, 'store'])->name('store');
+        Route::get('/{walkin}/struk', [WalkInController::class, 'receipt'])->name('receipt');
+        Route::delete('/{walkin}', [WalkInController::class, 'destroy'])->name('destroy');
     });
