@@ -45,11 +45,7 @@ if (class_exists(AuthController::class)) {
 })->middleware('auth')->name('dashboard');
 }
  
-/*
-|--------------------------------------------------------------------------
-| Loader Otomatis Route Per Modul (Kolaborasi Tim 4 Orang)
-|--------------------------------------------------------------------------
-*/
+// Loader Route Web
 foreach (['packages', 'reservations', 'verifications_frontdesk', 'operations_finance'] as $module) {
     $path = __DIR__ . '/web/' . $module . '.php';
     if (file_exists($path)) {
